@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Andes Games — Proyecto educativo interactivo</title>
+  <style>
+    :root{
+      --bg:#F4F4F8;
+      --accent:#E6E6EA;
+      --dark:#2AB7CA;
+      --card:#E6E6EA;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }     
+    header{background:var(--accent);padding:18px 128px;display:flex;align-items:left;justify-content:center;gap:16px;box-shadow:0 6px 0px rgba(254, 74, 73)}  
+    .logo{width:80px;height:80px;object-fit:contain;border-radius:12px}
+    h1{margin:0;font-size:2rem;text-align:center}
+    nav{margin-top:10px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+    .btn{background:transparent;border:2px solid rgba(44, 224, 59, 0);padding:8px 12px;border-radius:10px;cursor:pointer;transition:all .3s ease}
+    .btn:hover{transform:scale(1.05);box-shadow:0 6px 12px rgb(95, 70, 80)}
+    .btn.primary{background:var(--dark);color:#F4F4F8;border:0}
+    .btn.primary:hover{transform:scale(1.08);box-shadow:0 5px 0px rgb(95, 70, 80)}
+    main{max-width:980px;margin:28px auto;padding:18px}
+    .grid{display:grid;grid-template-columns:1fr 320px;gap:18px}
+    .card{background:var(--card);padding:14px;border-radius:12px;box-shadow:0 6px 0px rgba(105,88,95)}
+    footer{max-width:980px;margin:18px auto;padding:8px;text-align:center;color:rgba(105,88,95)}
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,0.4);animation:fadeIn .4s ease forwards}
+    .modal.show{display:flex}
+    .modal .win{width:100%;max-width:700px;background:var(--card);padding:18px;border-radius:12px;box-shadow:0 18px 40px rgba(8,48,71,0.2);max-height:88vh;overflow:auto;text-align:center;animation:fadeInUp .5s ease}
+    .close{float:right;border:0;background:transparent;font-size:1.2rem;cursor:pointer}
+    label{display:block;margin-top:8px}
+    input,textarea,select{width:100%;padding:8px;border-radius:8px;border:1px solid rgba(105,88,95);margin-top:6px}
+    @media(max-width:880px){.grid{grid-template-columns:1fr}}
+
+    @keyframes float {0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+    @keyframes fadeIn {from{opacity:0}to{opacity:1}}
+    @keyframes fadeInUp {from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+    .mascota-section{text-align:center;margin:60px auto;padding:40px 20px;background:#0893d86b;border-radius:20px;box-shadow:0 10px 0px rgb(42,105,165);max-width:900px;animation:fadeInUp 1.5s ease forwards}
+    .mascota-section h2{font-size:2rem;margin-bottom:10px;opacity:0;animation:fadeInUp 1s forwards;animation-delay:.3s}
+    .mascota-section p{max-width:700px;margin:0 auto 20px;font-size:1.1rem;line-height:1.6}
+    .mascota-img{width:220px;height:auto;animation:float 5s ease-in-out infinite;transition:transform .3s ease}
+    .mascota-img:hover{transform:scale(1.1) rotate(2deg)}
+
+    .games-section{text-align:center;margin:80px auto;background:#cceeff;padding:60px 20px;border-radius:20px;box-shadow:0 10px 30px rgba(8,48,71,0.1);max-width:950px;opacity:0;transform:translateY(60px);transition:opacity 1s ease,transform 1s ease}
+    .games-section.show{opacity:1;transform:translateY(0)}
+    .games-section h2{font-size:2rem;color:#082f46;margin-bottom:40px}
+    .games-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:30px}
+    .game-card{background:white;width:200px;padding:25px;border-radius:20px;box-shadow:0 8px 20px rgba(0,0,0,0.1);transition:transform .3s ease,box-shadow .3s ease;cursor:pointer;opacity:0;transform:translateY(40px)}
+    .game-card.show{opacity:1;transform:translateY(0);transition-delay:.2s}
+    .game-card:hover{transform:translateY(-10px);box-shadow:0 12px 25px rgba(0,0,0,0.15)}
+    .game-card img{width:70px;height:70px;margin-bottom:15px;border-radius:10px}
+    .game-card h3{font-size:1.1rem;margin-bottom:10px;color:#082f46}
+  </style>
+</head>
+<body>
+  <header>
+    <img src="WhatsApp_Image_2025-10-02_at_6.53.02_PM-removebg-preview.png" alt="Logo Andes Games" class="logo">
+    <h1>Andes Games</h1>
+  </header>
+
+  <nav>
+    <a class="btn" href="#" id="open-info">Más información</a>
+    <a class="btn" href="tel:+573214451329">Llamar 3214451329</a>
+    <button class="btn primary" id="open-mision">Mini misión</button>
+    <button class="btn" id="open-sugerencias">Sugerencias</button>
+  </nav>
+
+  <main>
+    <div class="grid">
+      <section class="card" style="text-align:center">
+        <h2>Proyecto educativo interactivo</h2>
+        <p>Bienvenido a <strong>Andes Games</strong>, un portal educativo y prototipo de videojuego RPG diseñado para estudiantes de cuarto y quinto de primaria.</p>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:12px;">
+          <button class="btn" id="seed-db">Guardar datos del proyecto</button>
+          <button class="btn" id="view-db">Ver base de datos</button>
+          <button class="btn primary" id="open-proyecto" style="font-size:1.1rem;padding:12px 24px;">Conoce el proyecto</button>
+        </div>
+      </section>
+      <aside class="card">
+        <h3>Encuesta rápida</h3>
+        <form id="survey-form">
+          <label>¿Qué tipo de videojuegos prefieres?</label>
+          <select name="tipo"><option>RPG</option><option>Educativos</option><option>Aventura</option></select>
+          <label>¿Con qué frecuencia juegas?</label>
+          <select name="frecuencia"><option>Diario</option><option>Semanal</option><option>Rara vez</option></select>
+          <label>¿Conoces los símbolos patrios?</label>
+          <select name="simbolos"><option>Sí</option><option>Algunos</option><option>No</option></select>
+          <button class="btn" type="submit">Enviar</button>
+        </form>
+      </aside>
+    </div>
+
+    <section class="mascota-section">
+      <h2>🧸 Conoce a Alfonso el Oso</h2>
+      <img src="b3e3a213-7b8f-48bd-ab7a-6d0ec2291123.png" alt="Alfonso el Oso" class="mascota-img">
+      <p><strong>Alfonso el Oso</strong> es nuestra mascota y guía del conocimiento. Inspirado en el oso de anteojos andino, combina sabiduría, amabilidad y orgullo colombiano.</p>
+    </section>
+
+    <section class="games-section" id="games">
+      <h2>🎮 Nuestros Videojuegos</h2>
+      <div class="games-grid">
+        <div class="game-card" data-modal="modal-guardianes">
+          <img src="img/simbolos.png" alt="Guardianes de los símbolos">
+          <h3>Guardians of the national symbols</h3>
+        </div>
+        <div class="game-card" data-modal="modal-orquidea">
+          <img src="img/orquidea.png" alt="Orquídea">
+          <h3>un dia en 1953</h3>
+        </div>
+        <div class="game-card" data-modal="modal-secreto">
+          <img src="img/proyecto.png" alt="Proyecto Secreto">
+          <h3>the adventures with alphonse the bear</h3>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="https://www.youtube.com/@AndesGames-k6c9u">mi canal😁</a>
+  </footer>
+
+  <!-- Modales originales -->
+  <div class="modal" id="modal-info"><div class="win card"><button class="close" id="close-info">✕</button><h2>Información del Proyecto</h2><p>Andes Games combina educación y entretenimiento mediante un prototipo RPG interactivo.</p></div></div>
+  <div class="modal" id="modal-sugerencias"><div class="win card">
+    <button class="close" id="close-sugerencias">✕</button>
+    <h2>Enviar sugerencias</h2><form id="form-sugerencias">
+        <label>Tu nombre</label><input type="text" name="nombre" required><label>Mensaje</label><textarea name="mensaje" rows="4" required></textarea><button class="btn primary" type="submit">Enviar</button></form></div></div>
+  <div class="modal" id="modal-mision"><div class="win card"><button class="close" id="close-mision">✕</button><h2>Mini misión educativa</h2><div id="mision-area"></div></div></div>
+  <div class="modal" id="modal-proyecto"><div class="win card"><button class="close" id="close-proyecto">✕</button><h2>Sobre el proyecto Andes Games</h2><p><strong>Andes Games</strong> busca que los estudiantes aprendan sobre los partidos bipartidistas y los símbolos patrios mediante un videojuego educativo RPG.</p></div></div>
+
+  <!-- Modales únicos para cada videojuego -->
+  <div class="modal" id="modal-guardianes"><div class="win card"><button class="close" onclick="closeModal('modal-guardianes')">✕</button><h2>🛡 Guardianes de los Símbolos</h2>
+    <p>Defiende los símbolos patrios de Colombia en una aventura educativa llena de historia y acción. 📜✨
+    <img src ="guardians.png" width="50%"
+      
+
+    </p></div></div>
+  <div class="modal" id="modal-orquidea"><div class="win card"><button class="close" onclick="closeModal('modal-orquidea')">✕
+
+  </button><h2>🌸 Orquídea</h2>
+ <br> 
+ <iframe width="560" height="315" src="https://www.youtube.com/embed/LAxa_4XWm8E?si=vwG2OoyL6k3Iy5vl" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<p> 
+  sinopsis: EN TRABAJO :D
+</p>
+</div>
+</div>
+  <div class="modal" id="modal-secreto"><div class="win card"><button class="close" onclick="closeModal('modal-secreto')">✕</button><h2>🕵️‍♀️ Proyecto Secreto</h2>
+    <p>En este juego usarás nuestra mascota Alfonso para reunir los diferentes símbolos patrios en una Colombia donde el mal ha hecho que se pierda nuestra identidad. 🔒🧩</p>
+    <img src="code.png" width="50%"
+  </div>
+
+</div>
+
+  <script>
+    // --- Modales base ---
+    function openModal(id){document.getElementById(id).classList.add('show');}
+    function closeModal(id){document.getElementById(id).classList.remove('show');}
+
+    document.getElementById('open-info').onclick=()=>openModal('modal-info');
+    document.getElementById('close-info').onclick=()=>closeModal('modal-info');
+    document.getElementById('open-sugerencias').onclick=()=>openModal('modal-sugerencias');
+    document.getElementById('close-sugerencias').onclick=()=>closeModal('modal-sugerencias');
+    document.getElementById('close-mision').onclick=()=>closeModal('modal-mision');
+    document.getElementById('open-proyecto').onclick=()=>openModal('modal-proyecto');
+    document.getElementById('close-proyecto').onclick=()=>closeModal('modal-proyecto');
+
+    // --- Clic en cajas de videojuegos ---
+    document.querySelectorAll('.game-card').forEach(card=>{
+      card.addEventListener('click',()=>{
+        const modalId = card.getAttribute('data-modal');
+        openModal(modalId);
+      });
+    });
+
+    // --- Animación de aparición ---
+    const gamesSection=document.getElementById('games');
+    const gameCards=document.querySelectorAll('.game-card');
+    function animarCajas(){
+      const top=gamesSection.getBoundingClientRect().top;
+      if(top<window.innerHeight-100){
+        gamesSection.classList.add('show');
+        gameCards.forEach((card,i)=>{
+          setTimeout(()=>card.classList.add('show'),i*200);
+        });
+        window.removeEventListener('scroll',animarCajas);
+      }
+    }
+    window.addEventListener('scroll',animarCajas);
+    window.addEventListener('load',animarCajas);
+  </script>
+</body>
+</html>
